@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: strike-bowling
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /health
+    disk:
+      name: bowling-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: BOWLING_DB_PATH
+        value: /app/data/bowling.db
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: SEED_SAMPLE_BOOKINGS
+        value: "false"
+      - key: ADMIN_PIN
+        sync: false
